@@ -32,16 +32,24 @@
       </div>
     </div>
     <script>
+      // One build serves every flavor: index.html?flavor=justlearn adds the "By Just Learn" mark to the footer.
+      // AppFlavor.cs reads the same parameter inside the player.
+      var flavor = (new URLSearchParams(window.location.search).get("flavor") || "").toLowerCase().replace(/[-_]/g, "");
+      if (flavor === "justlearn") {
+        document.body.classList.add("flavor-justlearn");
+      }
+    </script>
+    <script>
       var buildUrl = "Build";
       var loaderUrl = buildUrl + "/cee3bfd5589651a8b16e2a12b8abe5b3.loader.js";
       var config = {
-        dataUrl: buildUrl + "/de592e5a89d79306d2f3b3baa8c55d39.data.unityweb",
-        frameworkUrl: buildUrl + "/1ce93465def59aaa1407a1b10e03e745.framework.js.unityweb",
-        codeUrl: buildUrl + "/fcf7d56e03378feb312152b894320f79.wasm.unityweb",
+        dataUrl: buildUrl + "/124d2d51fb751bf227c46ec842b7568b.data.unityweb",
+        frameworkUrl: buildUrl + "/490354c6442f9e9fc3f9ec7e4edb942d.framework.js.unityweb",
+        codeUrl: buildUrl + "/365d7773bdb6a65b8363042b7624c047.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "Kideo Tech",
         productName: "Voca Tooki",
-        productVersion: "4.5.0",
+        productVersion: "5.0.2",
       };
 
       var container = document.querySelector("#unity-container");
